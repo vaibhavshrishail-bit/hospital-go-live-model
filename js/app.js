@@ -391,7 +391,7 @@ function renderNotes() {
 // ---------- CV and letter ----------
 function renderDocs() {
   $('#docs').innerHTML = `<h2>CV and cover letter</h2><p class="intro">Here if you need them. Both open as PDFs.</p>
-  <ul class="files"><li><a href="docs/Vaibhav_Shrishail_CV.pdf" target="_blank" rel="noopener">Vaibhav Shrishail, CV</a></li><li><a href="docs/Vaibhav_Shrishail_cover_letter.pdf" target="_blank" rel="noopener">Vaibhav Shrishail, cover letter</a></li></ul>`;
+  <ul class="files"><li><a href="docs/Vaibhav%20Shrishail%20-%20Chief%20of%20Staff%20At%20Sonder%20-%20CV.pdf" target="_blank" rel="noopener">Vaibhav Shrishail, CV</a></li><li><a href="docs/Vaibhav%20Shrishail%20-%20Chief%20of%20Staff%20At%20Sonder%20-%20Cover%20Letter.pdf" target="_blank" rel="noopener">Vaibhav Shrishail, cover letter</a></li></ul>`;
 }
 
 // ---------- page ----------
