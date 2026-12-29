@@ -1,0 +1,372 @@
+{
+ "contract": "UMC of Southern Nevada and WellSky, CarePort",
+ "documents": {
+  "order": "https://apps.umcsn.com/UploadFiles/HAB/Addendums/Meeting%20Book%20-%20UMC%20Audit%20and%20Finance%20Committee%20Meeting%20(01.22.25).pdf",
+  "master": "https://apps.umcsn.com/UploadFiles/HAB/Addendums/Meeting%20Book%20-%20Audit%20and%20Finance%20Committee%20(WEB).pdf"
+ },
+ "conflicts": [
+  {
+   "topic": "Payment terms",
+   "text": "“thirty (45) days”",
+   "page": "Master 201"
+  },
+  {
+   "topic": "Maintenance notice",
+   "text": "24 hours in Exhibit B, 72 hours in Exhibit I",
+   "page": "Master 213 and 252"
+  },
+  {
+   "topic": "Uptime",
+   "text": "99.5% target in Exhibit I, no number in Exhibit B",
+   "page": "Master 252 and 213"
+  }
+ ],
+ "notFound": [
+  "Insurance minimums",
+  "Service credits",
+  "Performance guarantee",
+  "Recovery time figures"
+ ],
+ "obligations": [
+  {
+   "area": "Finance",
+   "obligation": "Bill the $51,250 setup fee when the contract takes effect",
+   "firstStep": "Send the invoice the day it’s signed",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "At signing",
+   "source": "CarePort order, January 2025",
+   "page": "147"
+  },
+  {
+   "area": "Finance",
+   "obligation": "Bill the full first year, $192,060, up front at go-live",
+   "firstStep": "Ask for a backstop date so a hospital delay can’t hold the invoice",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Go-live",
+   "source": "CarePort order, January 2025",
+   "page": "147"
+  },
+  {
+   "area": "Finance",
+   "obligation": "Get both sides to confirm the go-live date in writing",
+   "firstStep": "Draft the letter the week before",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Go-live",
+   "source": "CarePort order, January 2025",
+   "page": "147"
+  },
+  {
+   "area": "Finance",
+   "obligation": "Raise the yearly fee by up to 4%",
+   "firstStep": "Set a reminder 90 days before each anniversary",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Yearly",
+   "source": "CarePort order, January 2025",
+   "page": "147"
+  },
+  {
+   "area": "Finance",
+   "obligation": "Fix the payment terms, which say thirty (45) days",
+   "firstStep": "Ask for 30, in words and in numbers",
+   "doneBy": "Contractor",
+   "decidedBy": "Chief of staff",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "201"
+  },
+  {
+   "area": "Finance",
+   "obligation": "Chase late invoices. Service can be paused after 60 days",
+   "firstStep": "Send reminders at 30 and 45 days",
+   "doneBy": "Agent",
+   "decidedBy": "Founders",
+   "when": "If it happens",
+   "source": "Master agreement, February 2023",
+   "page": "201"
+  },
+  {
+   "area": "Finance",
+   "obligation": "Plan for the hospital losing its funding and leaving on 120 days’ notice",
+   "firstStep": "Keep year two out of the committed forecast",
+   "doneBy": "Chief of staff",
+   "decidedBy": "Founders",
+   "when": "Every forecast",
+   "source": "Master agreement, February 2023",
+   "page": "204"
+  },
+  {
+   "area": "Legal",
+   "obligation": "Sign before the quoted price expires",
+   "firstStep": "Track the date and chase both signatures",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Before signing",
+   "source": "CarePort order, January 2025",
+   "page": "146"
+  },
+  {
+   "area": "Legal",
+   "obligation": "Know that the master agreement wins if it conflicts with the order form",
+   "firstStep": "Read the two side by side",
+   "doneBy": "Contractor",
+   "decidedBy": "Chief of staff",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "206"
+  },
+  {
+   "area": "Legal",
+   "obligation": "Cap what we can owe at one year of fees",
+   "firstStep": "Hold this line and escalate any change",
+   "doneBy": "Contractor",
+   "decidedBy": "Founders",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "202"
+  },
+  {
+   "area": "Legal",
+   "obligation": "Cover the hospital if someone says we copied their technology",
+   "firstStep": "Check our open-source and AI tool licenses",
+   "doneBy": "Contractor",
+   "decidedBy": "Founders",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "203 to 204"
+  },
+  {
+   "area": "Legal",
+   "obligation": "Keep the right to transfer the contract if the company is sold",
+   "firstStep": "Put it in our standard contract",
+   "doneBy": "Contractor",
+   "decidedBy": "Founders",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "206"
+  },
+  {
+   "area": "Legal",
+   "obligation": "Assume a public hospital’s copy can be released to anyone who asks",
+   "firstStep": "Mark what’s confidential before sending it",
+   "doneBy": "Chief of staff",
+   "decidedBy": "Chief of staff",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "205"
+  },
+  {
+   "area": "Legal",
+   "obligation": "Fill in the hospital’s ownership disclosure form",
+   "firstStep": "Pre-fill it from the cap table",
+   "doneBy": "Agent",
+   "decidedBy": "Founders",
+   "when": "Before signing",
+   "source": "UMC minutes, Jan 22, 2025",
+   "page": "Item 13"
+  },
+  {
+   "area": "Legal",
+   "obligation": "Get a local business license",
+   "firstStep": "File once the deal looks likely",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "198"
+  },
+  {
+   "area": "Compliance",
+   "obligation": "Sign the patient privacy agreement (BAA)",
+   "firstStep": "Start from our own template",
+   "doneBy": "Contractor",
+   "decidedBy": "Chief of staff",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "217 to 220"
+  },
+  {
+   "area": "Compliance",
+   "obligation": "Report misuse of patient data promptly, with breach details within 60 days",
+   "firstStep": "Write the call list and rehearse it once",
+   "doneBy": "Chief of staff",
+   "decidedBy": "Founders",
+   "when": "If it happens",
+   "source": "Master agreement, February 2023",
+   "page": "218"
+  },
+  {
+   "area": "Compliance",
+   "obligation": "Keep safeguards on patient data and report security incidents",
+   "firstStep": "Collect the evidence every month",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Ongoing",
+   "source": "Master agreement, February 2023",
+   "page": "219"
+  },
+  {
+   "area": "Compliance",
+   "obligation": "Settle how we can use data with names removed",
+   "firstStep": "Write down what trains our models and what doesn’t",
+   "doneBy": "Contractor",
+   "decidedBy": "Founders",
+   "when": "Before signing",
+   "source": "CarePort order, January 2025",
+   "page": "149"
+  },
+  {
+   "area": "Compliance",
+   "obligation": "Pass patient record requests to the hospital quickly",
+   "firstStep": "Send them all to one inbox",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "If it happens",
+   "source": "Master agreement, February 2023",
+   "page": "218"
+  },
+  {
+   "area": "Compliance",
+   "obligation": "Keep records for four years in case federal auditors ask",
+   "firstStep": "Set the retention rule once",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Ongoing",
+   "source": "Master agreement, February 2023",
+   "page": "205"
+  },
+  {
+   "area": "Compliance",
+   "obligation": "Return or destroy patient data at the end, ours and our vendors’",
+   "firstStep": "Keep a list of every place it lives",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "At the end",
+   "source": "Master agreement, February 2023",
+   "page": "219 to 220"
+  },
+  {
+   "area": "Vendors",
+   "obligation": "Hold every vendor that touches patient data to the same rules",
+   "firstStep": "Get a BAA from each one, including whoever runs our AI models",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Before go-live",
+   "source": "Master agreement, February 2023",
+   "page": "218"
+  },
+  {
+   "area": "Vendors",
+   "obligation": "Aim for 99.5% uptime only if our hosting vendor does",
+   "firstStep": "Compare their terms with ours",
+   "doneBy": "Chief of staff",
+   "decidedBy": "Founders",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "252"
+  },
+  {
+   "area": "Vendors",
+   "obligation": "Give notice before maintenance. One section says 24 hours, another says 72",
+   "firstStep": "Pick one and say it once",
+   "doneBy": "Contractor",
+   "decidedBy": "Chief of staff",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "213, 252"
+  },
+  {
+   "area": "Vendors",
+   "obligation": "Set disaster recovery times. The contract defines them but I found no numbers",
+   "firstStep": "Get real recovery times from hosting",
+   "doneBy": "Chief of staff",
+   "decidedBy": "Chief of staff",
+   "when": "Before signing",
+   "source": "Master agreement, February 2023",
+   "page": "251"
+  },
+  {
+   "area": "Vendors",
+   "obligation": "Give the hospital its data files for up to 90 days after it leaves",
+   "firstStep": "Test one export before go-live",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "At the end",
+   "source": "Master agreement, February 2023",
+   "page": "204"
+  },
+  {
+   "area": "People",
+   "obligation": "Fill five roles: project manager, trainer, technical lead, facility onboarding, integration",
+   "firstStep": "Put one name against each",
+   "doneBy": "Chief of staff",
+   "decidedBy": "Founders",
+   "when": "Before go-live",
+   "source": "CarePort order, January 2025",
+   "page": "150 to 156"
+  },
+  {
+   "area": "People",
+   "obligation": "Train the hospital’s trainers, up to 8 hours",
+   "firstStep": "Record the first session and reuse it",
+   "doneBy": "Contractor",
+   "decidedBy": "Chief of staff",
+   "when": "Before go-live",
+   "source": "CarePort order, January 2025",
+   "page": "150 to 156"
+  },
+  {
+   "area": "People",
+   "obligation": "Sit in on up to 4 of their training sessions, up to 24 hours",
+   "firstStep": "Book them when the training dates are set",
+   "doneBy": "Contractor",
+   "decidedBy": "Chief of staff",
+   "when": "Before go-live",
+   "source": "CarePort order, January 2025",
+   "page": "150 to 156"
+  },
+  {
+   "area": "People",
+   "obligation": "Cover go-live for up to 3 days",
+   "firstStep": "Block the calendar for the first two hospitals",
+   "doneBy": "Founders",
+   "decidedBy": "Founders",
+   "when": "Go-live",
+   "source": "CarePort order, January 2025",
+   "page": "150 to 156"
+  },
+  {
+   "area": "People",
+   "obligation": "Aim to answer urgent support calls within 4 hours, day or night",
+   "firstStep": "Set a rota, with an answering service overnight",
+   "doneBy": "Contractor",
+   "decidedBy": "Chief of staff",
+   "when": "Ongoing",
+   "source": "Master agreement, February 2023",
+   "page": "215"
+  },
+  {
+   "area": "People",
+   "obligation": "Get the hospital to finish its side: Epic build, patient feed, testing, sign-off",
+   "firstStep": "Send one weekly list of what’s late",
+   "doneBy": "Agent",
+   "decidedBy": "Chief of staff",
+   "when": "Before go-live",
+   "source": "CarePort order, January 2025",
+   "page": "150 to 156"
+  },
+  {
+   "area": "People",
+   "obligation": "Reprice if the hospital runs more than 3 weeks late",
+   "firstStep": "Log start dates and who is waiting on whom",
+   "doneBy": "Chief of staff",
+   "decidedBy": "Founders",
+   "when": "If it happens",
+   "source": "CarePort order, January 2025",
+   "page": "150 to 156"
+  }
+ ]
+}
