@@ -2,7 +2,16 @@ import * as M from './model.js';
 import { TASKS, GATES, ROLES, MEASURES, NOISE, CLAUSES, PLAN, FIT, GAPS, SRC, FAMILY, OWNER } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const VIEWS = [['start', 'Start here'], ['dates', 'Dates'], ['money', 'Costs'], ['work', 'Who does what'], ['golive', 'Going live'], ['proof', 'Proof'], ['places', 'Facilities'], ['contract', 'Contract'], ['notes', 'First 90 days']];
+const VIEWS = [['start', 'Start here'], ['work', 'Who does what'], ['golive', 'Going live'], ['notes', 'First 90 days'], ['contract', 'Contract'], ['dates', 'Dates'], ['money', 'Costs'], ['proof', 'Proof'], ['places', 'Facilities'], ['docs', 'CV and letter']];
+// Small print at the top of the pages that lean on assumptions
+const CAVEAT = {
+  start: 'I’m an outsider, so the dates, prices and hours here are assumptions. <a href="#dates">Put in your own</a> and the answers change, or <a href="#notes" data-assume>see what I assumed</a>.',
+  golive: 'I haven’t seen one of your go-lives. The steps come from public contracts and the timing is my estimate.',
+  dates: 'I don’t have your contracts, so every date and price here is an assumption. Put in your own.',
+  money: 'I’m estimating these hours and costs from the outside. Yours will be different, and you can change them here.',
+  proof: 'I haven’t seen your data. The patient counts, waits and dollar values are assumptions from public sources.',
+  places: 'I haven’t talked to the facilities you work with. This uses national averages and simple math.',
+};
 const N = M.MONTHS, NAMES = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), LONG = 'January February March April May June July August September October November December'.split(' ');
 const mon = m => `${NAMES[((m % 12) + 12) % 12]} ${2027 + Math.floor(m / 12)}`;
 const long = m => m == null || m >= N ? 'after 2028' : `${LONG[m % 12]} ${2027 + Math.floor(m / 12)}`;
@@ -123,6 +132,8 @@ function renderStart() {
   const { hs, proof: p, once } = R, n = hs.length, y2 = Math.min(...hs.map(h => h.yearTwo)), many = three(), isare = many === 'one' ? 'is' : 'are';
   const a = run({ slip: 3, trigger: 'golive' }).cash.collected, b = run({ slip: 3, trigger: 'backstop' }).cash.collected, saved = Math.max(...b.map((v, m) => v - a[m]));
   $('#start').innerHTML = `<div class="open"><h2>Tap a hospital to see what changes</h2><div class="hosps" id="hosps" role="group" aria-label="Hospitals signed"></div><dl class="four" id="four" aria-live="polite"></dl></div>
+  <h2 class="sub">Where I’d look first</h2>
+  <div class="picks">${[['work', 'Who does what', `${R.work.rows.length} jobs, sorted into AI, contractors, hires and you`], ['golive', 'Going live', 'Every step from signing to launch, and what slows it down'], ['notes', 'First 90 days', 'My plan, and what I’ve already done that’s close to it'], ['contract', 'Contract', 'What I’d ask for, with a real hospital contract as the example']].map(([k, t, d]) => `<a href="#${k}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>
   <h2 class="sub">Three decisions I’d make first</h2>
   <ol class="three">
   <li><h3>Put a due date on the annual fee.</h3><p>If you only bill at go-live, the hospital’s IT team decides when you get paid. I’d make it due at go-live or 120 days after signing, whichever comes first.</p>
@@ -132,9 +143,7 @@ function renderStart() {
   <li><h3>Put the same data terms in every contract, starting with the next one.</h3><p>Your website says Sonder saves half a day to a full day on each delayed placement. On my numbers, one 200-bed hospital won’t have enough patients to show that. ${n > 1 && p.month != null ? `${cap(WORDS[n])} measured the same way could.` : 'Several measured the same way could.'}</p>
     <figure><figcaption>When you’d have enough patients to know</figcaption><div class="chart" data-c="s3"></div><p class="now">${p.month == null ? 'Not by 2028 with these hospitals.' : `Around ${long(p.month)}${p.month < y2 ? ', before the first hospital gets its second-year bill' : ''}.`} ${go('proof', 'See how I’d prove it')}</p></figure></li>
   </ol>
-  <p class="intro">There’s one more group I’d plan for. Nursing facilities never sign with you, but a patient who needs one can’t leave until somebody says yes. ${go('places', 'Here’s what I’d do for them')}.</p>
-  <p class="intro">I’ve done part of this job inside my own firm. ${go('notes', 'Here’s how it lines up with your post')}.</p>
-  <p class="intro">I used ${WORDS[n]} made-up signing ${n === 1 ? 'date' : 'dates'} and CarePort’s price at a Las Vegas hospital, because I don’t know yours. ${go('dates', 'Put in your own')} and the answers change. <a href="#notes" data-assume>See what I assumed</a>.</p>`;
+  <p class="intro">There’s one more group I’d plan for. Nursing facilities never sign with you, but a patient who needs one can’t leave until somebody says yes. ${go('places', 'Here’s what I’d do for them')}.</p>`;
   peek(); draw();
 }
 const HOSP = '<svg viewBox="0 0 40 44" aria-hidden="true"><path class="bd" d="M3 42V9h34v33z"/><path class="cr" d="M17.500 15h5v5h5v5h-5v5h-5v-5h-5v-5h5z"/><path class="dr" d="M16 42v-7h8v7z"/></svg>';
@@ -249,6 +258,7 @@ function renderWork() {
   <div class="filters" role="group" aria-label="Show">${[['all', 'Everyone'], ...['agent', 'contractor', 'ops', 'me', 'founders'].filter(count).map(k => [k, `${k === 'agent' ? 'AI agents' : OWNER[k]}, ${count(k)}`])].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${S.filter === k}">${k === 'all' ? '' : `<i class="dot" style="background:var(--${k})"></i>`}${l}</button>`).join('')}</div>
   <div class="areas">${[...new Set(rs.map(r => r.fn))].map(fn => { const jobs = rs.filter(r => r.fn === fn), show = jobs.filter(r => all || own(r) === S.filter); return `<details class="area" data-a="${fn}" ${areas.includes(fn) ? 'open' : ''}><summary><span class="fnm">${fn}</span><span class="sq">${jobs.map(sq).join('')}</span><span class="ct">${pl(show.length, 'job')}</span></summary>${show.map(r => `<details class="job" data-id="${r.id}" ${openIds.includes('' + r.id) ? 'open' : ''}><summary><span class="nm">${r.name}</span><span class="sm"><i class="dot" style="background:var(--${own(r)})"></i>${OWNER[own(r)]}</span><span class="sm hr">${Math.round(r.hours.slice(0, 12).reduce((a, b) => a + b, 0))} hours in 2027</span><span class="sm ck">${next(r)}</span></summary><div class="in">${r.spec ? `<dl class="spec"><dt>Starts when</dt><dd>${r.spec.starts}.</dd><dt>What it does</dt><dd>${r.spec.does}.</dd><dt>Asks me when</dt><dd>${r.spec.stops}.</dd></dl>` : `<p>${r.why}</p>`}${cite(r.src)}</div></details>`).join('')}</details>`; }).join('')}</div>
   <h2 class="sub">How I sorted them</h2>
+  <p class="intro">I’ve done a version of this before. For our NYC office, I made an “Org Chart of Responsibilities and Skills” to see what AI could take on, what we could train someone to do, and when we really needed to hire.</p>
   <ol class="rules"><li>Does it need a license, someone independent, or a service that already exists? Pay for it.</li><li>Does someone have to make a call or keep a relationship? A person does it.</li><li>Can someone check the result faster than doing it over? An AI agent does it.</li><li>Is it anything else? Bring in a specialist by the hour until there’s enough work for a full-time person.</li></ol>
   <h2 class="sub">When I’d stop checking the AI’s work</h2>
   <p>Fifty in a row with no mistakes still leaves room for about 6 errors in 100. It takes 150 to be fairly sure it’s under 2. For contracts I’d want 600, because one missed clause can cost more than a year’s fee.</p>
@@ -378,16 +388,23 @@ function renderNotes() {
   <p class="intro" style="margin-top:20px">I built this with Claude. It read the contracts, found the sources and wrote the code. No hospital has used it.</p>`;
 }
 
+// ---------- CV and letter ----------
+function renderDocs() {
+  $('#docs').innerHTML = `<h2>CV and cover letter</h2><p class="intro">Here if you need them. Both open as PDFs.</p>
+  <ul class="files"><li><a href="docs/Vaibhav_Shrishail_CV.pdf" target="_blank" rel="noopener">Vaibhav Shrishail, CV</a></li><li><a href="docs/Vaibhav_Shrishail_cover_letter.pdf" target="_blank" rel="noopener">Vaibhav Shrishail, cover letter</a></li></ul>`;
+}
+
 // ---------- page ----------
 let view = 'start';
-const RENDER = { start: renderStart, dates: updateDates, money: renderMoney, work: renderWork, golive: renderGolive, proof: renderProof, contract: renderContract, notes: renderNotes, places: renderPlaces };
+const RENDER = { start: renderStart, dates: updateDates, money: renderMoney, work: renderWork, golive: renderGolive, proof: renderProof, contract: renderContract, notes: renderNotes, places: renderPlaces, docs: renderDocs };
 function show(v, scroll) {
   view = v;
   $('#tabs').innerHTML = VIEWS.map(([k, l]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${l}</a>`).join('');
   $$('.view').forEach(e => (e.hidden = e.id !== v));
+  $('#caveat').innerHTML = CAVEAT[v] || ''; $('#caveat').hidden = !CAVEAT[v];
   RENDER[v]();
   const a = $('#tabs [aria-current]'), box = $('#tabs'); box.scrollLeft = a.offsetLeft - box.offsetLeft - 40;
-  if (scroll) { const top = $('.tabs').offsetTop; if (scrollY > top) scrollTo(0, top); }
+  if (scroll) { const top = $('main').offsetTop - $('.tabs').offsetHeight; if (scrollY > top) scrollTo(0, top); }
 }
 function update() { compute(); RENDER[view](); }
 function all(scroll) { const v = fromHash(); compute(); renderDates(); show(v, scroll); }
@@ -403,3 +420,5 @@ $('#copy').onclick = async e => {
   setTimeout(() => (e.target.textContent = 'Copy a link with my changes'), 2000);
 };
 all();
+history.scrollRestoration = 'manual';
+addEventListener('load', () => requestAnimationFrame(() => scrollTo(0, 0)));

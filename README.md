@@ -10,6 +10,7 @@ Independent work built from public information. Not affiliated with Sonder Healt
 | `js/data.js` | All the text, and every number I assumed |
 | `js/app.js` | The page |
 | `agents/contract-intake/` | What I asked Claude to do with a hospital contract, and what came back |
+| `docs/` | My CV and cover letter |
 | `tools/preview.py` | Draws the picture that shows when the link is shared |
 | `test/` | Checks on the math. Run `node --test` |
 

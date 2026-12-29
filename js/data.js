@@ -171,7 +171,7 @@ export const FIT = [
   { need: 'Compliance', me: 'This is where I’d lean on other people the most.', with: 'A part-time privacy lead and an outside auditor' },
   { need: 'People', me: 'I set up recruiting events, sourced candidates and led interviews, then onboarded and trained the people who joined.', with: 'A payroll and benefits service' },
   { need: 'Vendors', me: 'I owned these for the office too.', with: 'Nobody, I’d run these' },
-  { need: 'What AI handles', me: 'I set up an AI-enabled system to run projects for our practice. I’ve also built my own workshop and landscape tools with Claude and ChatGPT.', with: 'You two, for anything near a patient' },
+  { need: 'What AI handles', me: 'I made an “Org Chart of Responsibilities and Skills” to sort what AI could do, what we could teach and when to hire. I also set up an AI-enabled project system for our practice, and built my own tools with Claude and ChatGPT.', with: 'You two, for anything near a patient' },
   { need: 'Projects nobody owns', me: 'I’ve kept 10+ client projects moving at once, with three or four engagement managers.', with: 'Your operations lead, on go-lives' },
   { need: 'Proving impact', me: 'I’ve built KPI plans, run research with physicians, patients and payers, and written seven whitepapers.', with: 'A data analyst for the “before” numbers' },
 ];
